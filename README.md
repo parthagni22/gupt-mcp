@@ -4,7 +4,6 @@
 
 **A privacy firewall for AI.** Gupt is an MCP server and CLI that finds personal data (PII), health data (PHI) and secrets, replaces them before they reach a language model, and puts the real values back afterwards. It runs entirely on your machine and makes zero network calls.
 
-> *Gupt* (गुप्त) is Sanskrit/Hindi for **hidden, secret, confidential**.
 
 [![PyPI](https://img.shields.io/pypi/v/gupt-mcp.svg)](https://pypi.org/project/gupt-mcp/)
 [![Python](https://img.shields.io/pypi/pyversions/gupt-mcp.svg)](https://pypi.org/project/gupt-mcp/)
