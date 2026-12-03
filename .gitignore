@@ -12,3 +12,7 @@ build/
 htmlcov/
 *.map.json
 .env
+
+# MCP registry publisher binary and login tokens
+mcp-publisher*
+.mcpregistry_*
