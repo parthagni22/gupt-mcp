@@ -1,0 +1,11 @@
+- id: gupt-scan
+  name: gupt - block PII, PHI and secrets
+  description: Fails the commit if staged files contain personal data, health data or secrets.
+  entry: gupt scan --fail
+  language: python
+  types: [text]
+- id: gupt-scan-secrets
+  name: gupt - block secrets only
+  entry: gupt scan --fail --policy secrets
+  language: python
+  types: [text]

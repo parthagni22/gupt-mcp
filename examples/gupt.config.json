@@ -1,0 +1,30 @@
+{
+  "policy": "all",
+  "mode": "placeholder",
+  "on_uncertain": "redact",
+  "trust_threshold": 0.5,
+  "entity_modes": { "CREDIT_CARD": "mask", "IN_AADHAAR": "mask" },
+  "entity_thresholds": { "URL": 0.9 },
+  "deny_list": ["Project Falcon", "Acme Hospital"],
+  "allow_list": ["support@yourcompany.com"],
+  "allow_patterns": [".*@yourcompany\.com"],
+  "rules": [
+    {
+      "entity": "EMPLOYEE_ID",
+      "pattern": "\bEMP-\d{5}\b",
+      "score": 0.9,
+      "context": ["employee", "staff"],
+      "name": "employee_id"
+    },
+    {
+      "entity": "LOYALTY_CARD",
+      "pattern": "\b\d{4}-\d{4}-\d{4}\b",
+      "score": 0.4,
+      "context": ["loyalty", "rewards"],
+      "needs_context": true,
+      "check": "luhn"
+    }
+  ],
+  "field_hints": { "emp_code": "EMPLOYEE_ID" },
+  "audit_log": false
+}

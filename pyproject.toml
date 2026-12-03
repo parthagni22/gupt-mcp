@@ -1,0 +1,77 @@
+[build-system]
+requires = ["hatchling>=1.25"]
+build-backend = "hatchling.build"
+
+[project]
+name = "gupt-mcp"
+dynamic = ["version"]
+description = "Gupt (गुप्त): a privacy firewall for AI. MCP server + CLI that detects, redacts and restores PII, PHI and secrets: 125+ entity types, India-first, zero dependencies beyond MCP."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "parthagni22" }]
+keywords = [
+    "mcp", "mcp-server", "model-context-protocol", "llm", "ai-safety", "privacy",
+    "pii", "phi", "redaction", "pii-redaction", "anonymization", "pseudonymization",
+    "data-masking", "dlp", "secrets-detection", "hipaa", "gdpr", "dpdp", "aadhaar", "india",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Intended Audience :: Healthcare Industry",
+    "Intended Audience :: Financial and Insurance Industry",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Text Processing :: Filters",
+    "Typing :: Typed",
+]
+dependencies = ["mcp>=2.3,<3"]
+
+[project.optional-dependencies]
+# Statistical NER for free-text names / places / dates.
+# After installing: python -m spacy download en_core_web_sm
+ner = ["spacy>=3.7"]
+dev = ["pytest>=8", "pytest-cov>=5", "hypothesis>=6.100", "ruff>=0.6", "mypy>=1.11"]
+
+[project.scripts]
+gupt-mcp = "gupt_mcp.server:main"
+gupt = "gupt_mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/parthagni22/gupt-mcp"
+Repository = "https://github.com/parthagni22/gupt-mcp"
+Issues = "https://github.com/parthagni22/gupt-mcp/issues"
+
+[tool.hatch.version]
+path = "src/gupt_mcp/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/gupt_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/gupt_mcp", "tests", "README.md", "LICENSE", "CHANGELOG.md", "examples", "docs"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "C4", "RUF"]
+ignore = ["E501", "RUF001", "RUF003"]
+
+[tool.mypy]
+python_version = "3.10"
+packages = ["gupt_mcp"]
+ignore_missing_imports = true

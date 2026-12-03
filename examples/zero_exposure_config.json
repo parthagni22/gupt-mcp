@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "gupt": {
+      "command": "uvx",
+      "args": ["gupt-mcp"],
+      "env": {
+        "GUPT_ALLOWED_DIRS": "/srv/data",
+        "GUPT_ALLOW_RESTORE_TEXT": "false",
+        "GUPT_ON_UNCERTAIN": "block",
+        "GUPT_AUDIT_FILE": "/var/log/gupt-audit.jsonl"
+      }
+    }
+  }
+}

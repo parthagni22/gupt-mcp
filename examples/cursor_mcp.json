@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "gupt": {
+      "command": "uvx",
+      "args": ["gupt-mcp"],
+      "env": { "GUPT_ALLOWED_DIRS": "${workspaceFolder}" }
+    }
+  }
+}

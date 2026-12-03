@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "gupt": {
+      "command": "uvx",
+      "args": ["gupt-mcp"],
+      "env": {
+        "GUPT_ALLOWED_DIRS": "/Users/you/Documents/patient-data",
+        "GUPT_POLICY": "all",
+        "GUPT_MODE": "placeholder"
+      }
+    }
+  }
+}
