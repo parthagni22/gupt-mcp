@@ -1,5 +1,5 @@
 {
-  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.parthagni22/gupt-mcp",
   "description": "Privacy firewall for AI: detect, redact and restore PII, PHI and secrets (125+ types, India-first).",
   "repository": { "url": "https://github.com/parthagni22/gupt-mcp", "source": "github" },
